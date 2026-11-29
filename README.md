@@ -75,25 +75,37 @@ rsync -av .config/nvim/ ~/.config/nvim/
 cp .vimrc ~/.vimrc
 ```
 
-The rofi `wallpapers` mode lets you choose an image from `~/Pictures/Wallpapers`. Sway remembers the selected image across reloads, and each selection generates a blurred gtklock background with a 70% Tokyo Night base-color overlay. ImageMagick is used for that generated lockscreen image.
+Rofi's `wallpapers` mode lets you choose an image from `~/Pictures/Wallpapers`. Its `themes` mode switches the desktop between Tokyo Night, Everforest dark/light, and Gruvbox Material dark/light. The theme selection updates Sway, Waybar, Rofi, wlogout, GTK/Libadwaita, Ghostty, tmux, and Neovim. GTK theme packs must be installed once using the instructions below. The theme switcher also grants pwvucontrol read-only access to the installed themes and GTK settings, and passes the selected theme into its Flatpak sandbox. Bluejay is a native Qt application; Waybar launches it with Qt's GTK platform plugin so it follows the selected GTK palette. Sway remembers the selected wallpaper, and each theme refreshes the blurred gtklock background using that theme's base color.
 
-## Install the GTK theme
+## Install GTK theme packs
 
-The configs select the Tokyo Night GTK theme. Install it once from [Fausto-Korpsvart/Tokyonight-GTK-Theme](https://github.com/Fausto-Korpsvart/Tokyonight-GTK-Theme):
+The GTK theme packs provide GTK 3 styling and GTK 4/Libadwaita files where available. Install each pack once; the rofi theme mode selects the installed theme automatically.
 
 ```bash
 git clone https://github.com/Fausto-Korpsvart/Tokyonight-GTK-Theme.git /tmp/Tokyonight-GTK-Theme
 cd /tmp/Tokyonight-GTK-Theme/themes
 ./install.sh --color dark --libadwaita
+
+git clone https://github.com/Fausto-Korpsvart/Everforest-GTK-Theme.git /tmp/Everforest-GTK-Theme
+cd /tmp/Everforest-GTK-Theme/themes
+./install.sh -n Everforest -c dark light --libadwaita
+
+git clone https://github.com/TheGreatMcPain/gruvbox-material-gtk.git /tmp/gruvbox-material-gtk
+mkdir -p ~/.themes
+cp -r /tmp/gruvbox-material-gtk/themes/Gruvbox-Material-Dark ~/.themes/
+
+git clone https://github.com/Fausto-Korpsvart/Gruvbox-GTK-Theme.git /tmp/Gruvbox-GTK-Theme
+cd /tmp/Gruvbox-GTK-Theme/themes
+./install.sh -n Gruvbox -c light --libadwaita
 ```
 
-The upstream repository is archived. The `--libadwaita` option also installs GTK 4 theme files for Nautilus and other GTK 4 apps. Restart those apps after installation. Flatpak apps may need the filesystem override described in the theme's [Flatpak compatibility notes](https://github.com/Fausto-Korpsvart/Tokyonight-GTK-Theme#flatpak-compatibility).
+The Everforest GTK port provides light and dark variants and installs GTK 4 assets with `--libadwaita`. The Gruvbox Material GTK port currently provides a dark theme; the light option uses the related Gruvbox GTK light pack. The Everforest and Gruvbox GTK projects document Flatpak access and GTK 4 setup in their READMEs: [Everforest GTK](https://github.com/Fausto-Korpsvart/Everforest-GTK-Theme), [Gruvbox Material GTK](https://github.com/TheGreatMcPain/gruvbox-material-gtk), and [Gruvbox GTK](https://github.com/Fausto-Korpsvart/Gruvbox-GTK-Theme). For Flatpak apps, grant access to the installed theme files as described by those projects. Restart GTK apps that do not apply GSettings appearance changes live. If a theme pack is missing, the chooser still applies the palette to the other apps and uses Adwaita for GTK until you install the pack.
 
 ## Start Sway
 
 Log into a Sway session. To apply later config changes, reload Sway with `Mod+Shift+r`.
 
-Waybar and wlogout use the shared Tokyo Night palette from `.config/theme/tokyonight.css`; Rofi, Sway, Ghostty, and tmux use matching colors in their native config formats. Neovim installs its plugins on first launch. Waybar's clock toggles between transparent and solid bar backgrounds when double-clicked.
+Waybar and wlogout use the active palette from `.config/theme/current.css`; Rofi, Sway, Ghostty, and tmux load matching generated palette files. Neovim installs the Tokyo Night, Everforest, and Gruvbox Material plugins on first launch and follows the active theme when focused. Waybar's clock toggles between transparent and solid bar backgrounds when double-clicked.
 
 The Waybar network icon opens `nm-sidebar`; right-click opens `nm-connection-editor`. The Bluetooth icon opens `bm-sidebar`; right-click opens `bluejay`. Clicking the sound icon, volume, or microphone launches pwvucontrol through Flatpak; the sound icon reflects output level and mute state. The power button and Super+Escape open the Tokyo Night wlogout menu, with lock, logout, suspend, hibernate, reboot, and shutdown actions, using the layout and stylesheet in `~/.config/wlogout`. Other controls include media playback, brightness, power profiles, battery, keyboard layout, and an idle inhibitor. Clicking CPU, memory, or temperature opens GNOME System Monitor.
 

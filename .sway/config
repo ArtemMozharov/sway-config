@@ -37,12 +37,7 @@ default_border pixel 3
 focus_follows_mouse yes
 smart_borders off
 
-set $base      #1a1b26
-set $mantle    #16161e
-set $text      #c0caf5
-set $blue      #7aa2f7
-set $peach     #ff9e64
-set $overlay0  #565f89
+include ~/.config/theme/sway.conf
 
 client.focused           $blue     $base        $text      $blue      $blue
 client.focused_inactive  $mantle   $base        $text      $mantle    $mantle
@@ -51,8 +46,6 @@ client.urgent            $peach    $base        $peach     $overlay0  $peach
 client.placeholder       $base     $base        $text      $overlay0  $overlay0
 client.background        $base
 
-exec_always gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
-exec_always gsettings set org.gnome.desktop.interface gtk-theme 'Tokyonight-Dark'
 #
 # Example configuration:
 #

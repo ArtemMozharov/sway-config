@@ -88,10 +88,15 @@ case "${1:---status}" in
     state_tmp=$(mktemp "$state_dir/.current-wallpaper.XXXXXX")
     trap 'rm -f "$image_tmp" "$state_tmp"' EXIT
 
-    # Keep the same lockscreen treatment for every wallpaper: strong blur,
-    # then a 70% Tokyo Night base overlay.
+    theme_css="${XDG_CONFIG_HOME:-$HOME/.config}/theme/current.css"
+    theme_base="#1a1b26"
+    if [[ -r "$theme_css" ]]; then
+      read -r theme_base < <(awk '$1 == "@define-color" && $2 == "base" { gsub(/;/, "", $3); print $3; exit }' "$theme_css") || true
+    fi
+
+    # Match the lockscreen tint to the active desktop theme.
     magick "$selected" -blur 0x18 \
-      \( +clone -fill '#1a1b26' -colorize 100 \) \
+      \( +clone -fill "$theme_base" -colorize 100 \) \
       -define compose:args=30,70 -compose blend -composite -quality 90 "$image_tmp"
 
     escaped=${selected//\\/\\\\}

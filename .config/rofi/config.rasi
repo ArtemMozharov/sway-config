@@ -4,7 +4,7 @@
 
 /*****----- Configuration -----*****/
 configuration {
-	modi:                       "drun,run,clipboard:~/.config/rofi/scripts/clipboard.sh,ssh,window,filebrowser,wallpapers:~/.config/rofi/scripts/wallpapers.sh";
+	modi:                       "drun,run,clipboard:~/.config/rofi/scripts/clipboard.sh,ssh,window,filebrowser,wallpapers:~/.config/rofi/scripts/wallpapers.sh,themes:~/.config/rofi/scripts/themes.sh";
     show-icons:                 true;
     display-clipboard:          "";
     display-drun:               "";
@@ -13,12 +13,13 @@ configuration {
     display-window:             "";
 	display-filebrowser:        "";
 	display-wallpapers:         "󰸉";
+	display-themes:             "󰏘";
 	drun-display-format:        "{name}";
 
 }
 
 /*****----- Global Properties -----*****/
-@import                          "shared/colors.rasi"
+@import                          "~/.config/theme/current.rasi"
 @import                          "shared/fonts.rasi"
 
 /*****----- Main Window -----*****/
@@ -40,7 +41,7 @@ window {
     border-radius:               15px;
     border-color:                @border;
     cursor:                      "default";
-    background-color:            rgba(26, 27, 38, 0.84);
+    background-color:            @window-background;
 }
 
 /*****----- Main Box -----*****/
